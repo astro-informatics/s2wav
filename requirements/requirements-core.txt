@@ -1,8 +1,10 @@
 # Packages required for core functionality 
 numpy
 colorlog
-pyyaml==6.0
 scipy
 
 # For spherical transforms
 s2fft >= 1.1.1
+
+# For the PyTorch frontend
+torch

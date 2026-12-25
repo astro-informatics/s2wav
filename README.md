@@ -89,11 +89,14 @@ open _build/html/index.html
 To import and use `S2WAV` is as simple follows:
 
 ``` python
+# Build the directional wavelet filters
+filters = s2wav.filters.filters_directional_vectorised(L, N)
+
 # Compute wavelet coefficients
-f_wav, f_scal = s2wav.analysis(f, L, N)
+f_wav, f_scal = s2wav.analysis(f, L, N, filters=filters)
 
 # Map back to signal on the sphere 
-f = s2wav.synthesis(f_wav, f_scal, L, N)
+f = s2wav.synthesis(f_wav, f_scal, L, N, filters=filters)
 ```
 > [!NOTE]  
 > However we strongly recommend that the multiresolution argument is set to true, as this 
@@ -107,14 +110,23 @@ implements the underlying spherical harmonic transforms. This works by wrapping 
 bindings with custom JAX frontends. Note that this C to JAX interoperability is currently 
 limited to CPU.
 
+The C backend needs two additional packages:
+
+``` bash
+pip install pyssht ducc0
+```
+
 For example, one may call these alternate backends for the spherical wavelet transform by:
 
 ``` python
+# Build the directional wavelet filters
+filters = s2wav.filters.filters_directional_vectorised(L, N)
+
 # Compute wavelet coefficients using SSHT C library backend
-f_wav, f_scal = s2wav.analysis(f, L, N, use_c_backend=True)
+f_wav, f_scal = s2wav.analysis_c(f, L, N, filters=filters)
 
 # Map back to signal on the sphere using SSHT C library backend
-f = s2wav.synthesis(f_wav, f_scal, L, N, use_c_backend=True)
+f = s2wav.synthesis_c(f_wav, f_scal, L, N, filters=filters)
 ```
 These JAX frontends supports out of the box reverse mode automatic differentiation, 
 and under the hood is simply linking to the C packages you are familiar with. In this 

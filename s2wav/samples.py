@@ -186,7 +186,7 @@ def construct_f(
     multiresolution: bool = False,
     scattering: bool = False,
 ) -> np.ndarray:
-    """Defines a list of arrays corresponding to f_wav.
+    r"""Defines a list of arrays corresponding to f_wav.
 
     Args:
         L (int): Harmonic bandlimit.
@@ -239,7 +239,7 @@ def construct_f_jax(
     J_max: int = None,
     lam: float = 2.0
 ) -> List:
-    """Defines a list corresponding to f_wav.
+    r"""Defines a list corresponding to f_wav.
 
     Args:
         L (int): Harmonic bandlimit.
@@ -268,7 +268,7 @@ def construct_f_torch(
     J_max: int = None,
     lam: float = 2.0
 ) -> List:
-    """Defines a list corresponding to f_wav.
+    r"""Defines a list corresponding to f_wav.
 
     Args:
         L (int): Harmonic bandlimit.
@@ -439,7 +439,7 @@ def construct_flmn(
     multiresolution: bool = False,
     scattering: bool = False,
 ) -> np.ndarray:
-    """Defines a list of arrays corresponding to flmn.
+    r"""Defines a list of arrays corresponding to flmn.
 
     Args:
         L (int): Harmonic bandlimit.
@@ -487,7 +487,7 @@ def construct_flmn_jax(
     lam: float = 2.0,
     multiresolution: bool = False
 ) -> jnp.ndarray:
-    """Defines a list of arrays corresponding to flmn.
+    r"""Defines a list of arrays corresponding to flmn.
 
     Args:
         L (int): Harmonic bandlimit.
@@ -528,7 +528,7 @@ def construct_flmn_torch(
     lam: float = 2.0,
     multiresolution: bool = False
 ) -> torch.tensor:
-    """Defines a list of tensors corresponding to flmn.
+    r"""Defines a list of tensors corresponding to flmn.
 
     Args:
         L (int): Harmonic bandlimit.
