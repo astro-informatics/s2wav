@@ -1,6 +1,5 @@
 # Beautifiers
 black 
-pytest-black 
 
 # Testing
 pytest 
@@ -8,9 +7,12 @@ pytest-cov
 codecov
 
 # Notebooks
-ipython==7.16.1
-jupyter==1.0.0
+ipython
+jupyter
 
 # For code regression
 pys2let
-so3
+
+# For the SSHT C backend
+pyssht
+ducc0

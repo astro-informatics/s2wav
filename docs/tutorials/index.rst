@@ -17,28 +17,40 @@ To import and use ``S2WAV``  is as simple follows:
 
     import s2wav 
 
+    # Build the directional wavelet filters
+    filters = s2wav.filters.filters_directional_vectorised(L, N)
+
     # Compute wavelet coefficients
-    f_wav, f_scal = s2wav.analysis(f, L, N)
+    f_wav, f_scal = s2wav.analysis(f, L, N, filters=filters)
 
     # Map back to signal on the sphere 
-    f = s2wav.synthesis(f_wav, f_scal, L, N)
+    f = s2wav.synthesis(f_wav, f_scal, L, N, filters=filters)
 
 
 C backend library support |:bulb:|
 ----------------------------------
 ``S2WAV`` also supports JAX frontend wrappers for the existing `SSHT <https://astro-informatics.github.io/ssht/>`_ 
 spherical harmonic and Wigner transform C libraries which, though limited to CPU compute, are nevertheless very fast 
-and memory efficient when e.g. GPU compute is not available. To call this operating mode simply run
+and memory efficient when e.g. GPU compute is not available. The C backend needs two additional packages:
+
+.. code-block:: bash
+
+    pip install pyssht ducc0
+
+To call this operating mode simply run
 
 .. code-block:: Python 
 
-    import s2wav 
+    import s2wav
+
+    # Build the directional wavelet filters
+    filters = s2wav.filters.filters_directional_vectorised(L, N)
 
     # Compute wavelet coefficients
-    f_wav, f_scal = s2wav.analysis(f, L, N, use_c_backend=True)
+    f_wav, f_scal = s2wav.analysis_c(f, L, N, filters=filters)
 
-    # Map back to signal on the sphere 
-    f = s2wav.synthesis(f_wav, f_scal, L, N, use_c_backend=True)
+    # Map back to signal on the sphere
+    f = s2wav.synthesis_c(f_wav, f_scal, L, N, filters=filters)
 
 .. toctree::
    :hidden:
